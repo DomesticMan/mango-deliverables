@@ -1,0 +1,25 @@
+/* Offload colours. Change the look of the whole app here. */
+:root {
+  --bg: #161617;
+  --panel: #1b1b1d;
+  --card: #1d1d20;
+  --head: #222225;
+  --well: #131314;
+  --edge: #0b0b0c;
+  --line: #2c2c30;
+  --line2: #3a3a3f;
+  --text: #e2e2e3;
+  --soft: #b4b4b7;
+  --muted: #8e8e93;
+  --dim: #6b6b70;
+  --accent: #f5a524;
+  --accent2: #ffc35c;
+  --ink: #1a1206;
+  --accent-bg: #2a1f0c;
+  --accent-line: #5a4314;
+  --warn: #f87171;
+
+  --f-title: "Barlow Semi Condensed", "Segoe UI", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, monospace;
+}

@@ -1,0 +1,74 @@
+.board { height: 100%; display: flex; flex-direction: column; }
+.board-head { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 16px 28px; background: var(--panel); border-bottom: 1px solid var(--edge); }
+.case-code { font-size: 52px; font-weight: 800; line-height: .9; color: var(--accent); }
+.case-name { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .03em; line-height: 1; }
+.board-head .tag { margin: 0; font-size: 13px; }
+.offload-strip { display: flex; flex-wrap: wrap; font-size: 10.5px; letter-spacing: .05em; border: 1px solid var(--line); background: var(--well); color: var(--soft); }
+.offload-strip span { padding: 8px 12px; border-right: 1px solid var(--line); }
+.offload-strip span:last-child { border-right: 0; }
+.offload-strip .lead { background: var(--accent-bg); color: var(--accent2); font-weight: 600; padding: 8px 10px; }
+.case-stamp { position: relative; width: 92px; height: 92px; border-radius: 50%; border: 2.5px solid currentColor; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); text-align: center; flex: none; }
+.case-stamp i { position: absolute; inset: 5px; border-radius: 50%; border: 1.5px solid currentColor; }
+.case-stamp span { position: relative; font-size: 15px; font-weight: 800; letter-spacing: .06em; line-height: 1; padding: 0 8px; }
+
+.board-body { flex: 1; display: flex; min-height: 0; }
+.board-main { flex: 999 1 520px; min-width: 0; padding: 22px 26px 60px 44px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
+.board-main, .plan-main { background-color: var(--bg); }
+.sent-count { font-size: 15px; font-weight: 700; line-height: 1.1; color: var(--soft); }
+
+.total { color: var(--dim); line-height: 1.05; display: flex; flex-direction: column; font-size: 13px; font-weight: 600; }
+.total b { font-size: 22px; color: var(--soft); }
+.filter-bar { flex: 1; max-width: 520px; display: flex; padding: 4px; background: var(--well); border: 1px solid var(--line); }
+.filter-bar button { flex: 1; padding: 7px 0; text-align: center; font: 700 14px var(--f-title); letter-spacing: .06em; color: var(--muted); }
+.filter-bar button.on { background: var(--accent); color: var(--ink); }
+.bulk { padding: 9px 14px; border: 1px solid var(--accent-line); background: var(--accent-bg); color: var(--accent2); font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+.add-slot { padding: 9px 14px; border: 1.5px dashed var(--line2); color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+.add-slot:hover { border-color: var(--accent-line); color: var(--accent2); }
+
+.group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.group-label { padding: 3px 10px; border: 1.5px solid var(--accent); color: var(--accent2); font-size: 13px; font-weight: 800; letter-spacing: .1em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 22px 16px; }
+.tile { position: relative; aspect-ratio: 1/1.08; background: var(--card); box-shadow: inset 0 0 0 5px var(--head), 0 6px 14px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; transition: transform .15s; }
+.tile:hover { transform: translateY(-3px); }
+.tile.planned { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.tile .string { position: absolute; left: -16px; right: -16px; top: 13px; height: 1px; background: rgba(245,165,36,.18); }
+.tile .pinhead { position: absolute; top: 8px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; border: 2px solid var(--muted); background: var(--card); }
+.tile .no { position: absolute; left: 9px; top: 9px; font-size: 10px; font-weight: 600; padding: 0 4px; background: var(--text); color: var(--bg); }
+.tile .cam { position: absolute; right: 9px; top: 7px; color: var(--muted); }
+.tile .newer { position: absolute; right: 7px; top: 30px; font-size: 9.5px; padding: 1px 4px; background: var(--accent2); color: var(--ink); }
+.tile-body { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; padding: 8px 8px 0; }
+.tile-name { font-size: 10px; letter-spacing: .06em; color: var(--soft); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile.planned .tile-name { color: var(--dim); }
+.tile-stamp { position: absolute; right: 7px; bottom: 30px; padding: 1px 6px; border: 2px solid currentColor; font-size: 12px; font-weight: 800; letter-spacing: .1em; background: rgba(22,22,23,.8); animation: stampin .2s ease-out; }
+@keyframes stampin { from { scale: 1.6; opacity: 0; } to { scale: 1; opacity: 1; } }
+.tile.sel::after { content: ""; position: absolute; inset: -4px; border: 3px solid var(--accent); box-shadow: 0 0 18px rgba(245,165,36,.35); pointer-events: none; }
+
+.preview { position: relative; margin-top: 14px; height: 230px; border: 5px solid var(--head); outline: 1px solid var(--line); background: #18181a; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 12px, transparent 12px 20px); display: flex; align-items: center; justify-content: center; }
+.big-stamp { position: absolute; right: 24px; top: 34px; padding: 4px 14px; border: 4px solid currentColor; font-size: 32px; font-weight: 800; letter-spacing: .12em; transform: rotate(-12deg); background: rgba(22,22,23,.6); animation: stampin .2s ease-out; }
+.awaiting { position: absolute; font-size: 20px; font-weight: 800; letter-spacing: .1em; color: var(--dim); }
+.reveal { position: absolute; left: 10px; top: 10px; width: 40px; height: 40px; border: 1.5px solid var(--dim); display: flex; align-items: center; justify-content: center; color: var(--soft); }
+.reveal:hover { border-color: var(--accent); color: var(--accent2); }
+.file-line { margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit-row { display: flex; justify-content: flex-end; position: relative; z-index: 1; margin-top: -18px; margin-right: -8px; }
+.edit-btn { display: flex; align-items: stretch; border: 1.5px solid var(--accent); background: var(--card); box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--accent-line); }
+.edit-btn .edit-ico { width: 40px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--ink); }
+.edit-btn .k { padding: 7px 16px; font-size: 16px; font-weight: 700; color: var(--accent2); letter-spacing: .05em; }
+.edit-box { margin-top: 14px; padding: 12px; border: 1px dashed var(--line2); display: flex; flex-direction: column; gap: 10px; }
+.dash { border-top: 1.5px dashed var(--line2); margin: 16px 0 14px; }
+.stamp-btn { flex: 1; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: .08em; }
+.stamp-btn.sent { background: var(--accent); color: var(--ink); }
+.stamp-btn.posted { border: 1.5px solid var(--text); }
+.stamp-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.undo { padding: 10px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.label { margin: 16px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+.locs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.lc { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); background: var(--bg); font: 600 13px var(--f-title); letter-spacing: .03em; color: var(--soft); }
+.lc .box { width: 17px; height: 17px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; border: 1.5px solid var(--line2); color: transparent; }
+.lc .box.on { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+.inbox-title { margin: 0; font-size: 20px; letter-spacing: .06em; }
+.inbox-list { display: flex; flex-direction: column; gap: 8px; }
+.inbox-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); }
+.inbox-row select { width: 190px; font: 12px var(--f-body); color: var(--text); background: var(--well); border: 1px solid var(--line); padding: 6px; }
+.empty-inbox { padding: 60px 0; text-align: center; }
+.empty-inbox h2 { font-size: 28px; letter-spacing: .1em; color: var(--soft); margin: 0 0 6px; }

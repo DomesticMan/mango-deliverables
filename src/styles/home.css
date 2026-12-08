@@ -1,0 +1,62 @@
+.home { height: 100%; position: relative; overflow: hidden auto; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 62% 30%, #2a2a2e 0%, #19191b 55%, #0e0e0f 100%); }
+.watermark { position: absolute; left: 30px; top: 52px; font: 800 84px/1 var(--f-title); letter-spacing: .06em; color: transparent; -webkit-text-stroke: 1px rgba(245,165,36,.08); white-space: nowrap; pointer-events: none; }
+.home-top { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 44px 0; font-size: 11px; letter-spacing: .12em; }
+.home-top .segs { margin-left: auto; }
+.home-main { position: relative; flex: 1; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; padding: 40px 44px 10px; }
+.hero { flex: 1 1 360px; max-width: 440px; position: relative; padding-top: 56px; display: flex; flex-direction: column; }
+.ghost-no { position: absolute; left: -8px; top: -20px; font: 700 190px/1 var(--f-title); color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.1); pointer-events: none; }
+.hero-title { position: relative; margin: 0; font: 200 60px/0.98 var(--f-body); word-break: break-word; }
+.tag { position: relative; align-self: flex-start; margin-top: 14px; padding: 3px 9px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 800; letter-spacing: .06em; }
+.hero-desc { position: relative; margin: 14px 0 0; color: var(--soft); font-size: 14.5px; }
+.hero-code { position: relative; margin: 24px 0 26px; }
+.hero-code .row-between { margin-top: 6px; letter-spacing: .08em; }
+
+.sheet-wrap { flex: 1 1 460px; max-width: 560px; transform: rotate(1.2deg); }
+.sheet { position: relative; padding: 24px 26px 26px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.6);
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 26px); }
+.photo { position: relative; margin: -4px 8px 20px; transform: rotate(-2deg); padding: 7px; background: var(--line); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+.photo-img { aspect-ratio: 16/9; width: 100%; box-shadow: inset 0 -60px 80px rgba(0,0,0,.35); }
+.photo-label { position: absolute; left: 16px; bottom: 16px; background: rgba(22,22,23,.92); border: 1px solid var(--line2); padding: 4px 8px; max-width: 80%; }
+.photo-label .k { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+.photo-label .mono { font-size: 11.5px; border-top: 1px solid var(--line2); margin-top: 3px; padding-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clip { position: absolute; right: 40px; top: -26px; color: var(--muted); }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+.sheet-head b { font-size: 19px; letter-spacing: .05em; }
+.sheet-grid { display: grid; grid-template-columns: 1.3fr 1fr; }
+.sheet-grid > div:first-child { border-right: 1px solid var(--line); padding-right: 16px; }
+.rr { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+.rr.last { border: 0; }
+.rr b { font: 700 13px var(--f-title); letter-spacing: .08em; color: var(--muted); }
+.rr span { font: 500 13px var(--f-mono); }
+.sheet-stamp { position: relative; padding: 10px 0 0 16px; display: flex; flex-direction: column; }
+.sheet-stamp > b { font-size: 13px; letter-spacing: .08em; }
+.round-stamp { position: relative; align-self: center; margin: 6px 0 10px; width: 140px; height: 140px; border-radius: 50%; border: 3px solid currentColor; display: flex; align-items: center; justify-content: center; opacity: .9; transform: rotate(-12deg); }
+.round-stamp > i { position: absolute; inset: 7px; border-radius: 50%; border: 2px solid currentColor; }
+.round-stamp .stars { position: absolute; top: 16px; font-size: 11px; letter-spacing: 6px; }
+.round-stamp .stamp-label { position: relative; padding: 2px 10px; background: currentColor; font-size: 19px; font-weight: 800; letter-spacing: .05em; white-space: nowrap; }
+.round-stamp .stamp-label span { color: var(--card); }
+.sign { margin-top: auto; display: flex; gap: 24px; font-size: 11.5px; color: var(--dim); border-top: 1px solid var(--line2); padding-top: 4px; }
+
+.attention { flex: 1 1 240px; max-width: 290px; margin-left: auto; }
+.attention h2 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: .08em; }
+.attention .count { min-width: 22px; height: 22px; padding: 0 5px; background: var(--accent); color: var(--ink); font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.at { display: flex; gap: 10px; width: 100%; padding: 10px 0; border-top: 1px solid var(--line); font-size: 12.5px; text-align: left; }
+.at:hover b { color: var(--accent2); }
+.at i { width: 5px; flex: none; }
+
+.timeline { position: relative; padding: 16px 44px 28px; overflow-x: auto; }
+.tl-row { display: flex; gap: 14px; min-width: fit-content; }
+.tl { display: flex; flex-direction: column; align-items: center; gap: 10px; flex: 0 0 116px; }
+.tl-thumb { width: 116px; height: 68px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 5px 7px; opacity: .65; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font: 700 12px var(--f-title); letter-spacing: .06em; transition: opacity .15s; }
+.tl-thumb b { background: rgba(22,22,23,.75); padding: 0 4px; }
+.tl:hover .tl-thumb { opacity: .9; }
+.tl.on .tl-thumb { opacity: 1; outline: 2px solid var(--accent); outline-offset: 3px; }
+.tl-line { position: relative; width: 100%; height: 12px; display: flex; justify-content: center; }
+.tl-line::before { content: ""; position: absolute; left: -7px; right: -7px; top: 5px; height: 2px; background: var(--line2); }
+.tl-line i { position: relative; width: 11px; height: 11px; border: 1.5px solid var(--dim); background: var(--bg); }
+.tl.on .tl-line i { border-color: var(--accent); background: var(--accent); }
+.tl-date { font: 600 13px var(--f-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.tl.on .tl-date { color: var(--accent2); }
+.tl.new .tl-thumb { opacity: 1; border: 1.5px dashed var(--accent-line); color: var(--accent); font: 300 28px var(--f-body); align-items: center; justify-content: center; box-shadow: none; }
+.tl.new .tl-date { color: var(--accent2); font: 700 14px var(--f-title); letter-spacing: .08em; }

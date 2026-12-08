@@ -1,0 +1,15 @@
+/* "New version ready" bar, bottom centre. */
+.update-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 8px;
+  background: var(--head); border: 1px solid var(--accent); color: var(--text);
+  font: 500 13px "IBM Plex Sans", sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.update-bar b { color: var(--accent2); font-weight: 600; }
+.update-bar button {
+  font: 600 12px "Barlow Semi Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 5px; cursor: pointer;
+  background: transparent; color: var(--soft); border: 1px solid var(--line);
+}
+.update-bar button.primary { background: var(--accent); color: var(--ink); border-color: var(--accent); }

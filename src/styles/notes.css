@@ -1,0 +1,20 @@
+/* Notes panel: Jon's tweaks and change requests for the app. */
+.notes-tab { position: fixed; right: 18px; bottom: 18px; z-index: 40; padding: 9px 16px; background: var(--head); border: 1px solid var(--line2); color: var(--soft); font-size: 14px; font-weight: 700; letter-spacing: .12em; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+.notes-tab:hover { color: var(--accent2); border-color: var(--accent-line); }
+.notes-tab b { margin-left: 6px; padding: 1px 7px; background: var(--accent); color: var(--ink); }
+.notes-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 380px; z-index: 45; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 18px; background: var(--panel); border-left: 1px solid var(--line); box-shadow: -20px 0 50px rgba(0,0,0,.5); overflow-y: auto; }
+.notes-panel h2 { font-size: 22px; font-weight: 800; letter-spacing: .1em; color: var(--text); }
+.notes-panel textarea { resize: vertical; font-family: var(--f-body); line-height: 1.45; }
+.notes-panel .btn.wide { margin-top: 0; }
+.notes-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--well); border: 1px solid var(--line); }
+.note p { margin: 0 0 4px; color: var(--text); font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.note.done p { color: var(--dim); text-decoration: line-through; }
+.note.editing { flex-direction: column; align-items: stretch; }
+.note-tick { flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1.5px solid var(--line2); color: var(--ink); font-size: 12px; line-height: 15px; text-align: center; }
+.note-tick.on { background: var(--accent); border-color: var(--accent); }
+.note-acts { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.note.editing .note-acts { align-items: flex-end; }
+.note-acts .warn { color: var(--warn); }
+.notes-sub { margin: 10px 0 0; font-size: 13px; letter-spacing: .12em; color: var(--muted); }
+.notes-path { margin-top: auto; padding-top: 10px; word-break: break-all; }
