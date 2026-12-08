@@ -375,4 +375,5 @@ harness/                 browser test page with fake data (pnpm dev, open /harne
 - **Updater endpoint:** `https://github.com/DomesticMan/mango-deliverables/releases/latest/download/latest.json` (in `tauri.conf.json` → `plugins.updater`, with the public key). Windows install mode `passive`.
 - **Signing key:** minisign keypair made with `tauri signer generate` (with a password). Public key is in `tauri.conf.json`. Private key + password: repo secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, and a backup in `D:\Dev\MangoDeliverables\.updater-key\` (git-ignored). **Never commit it. If it's lost, every installed copy must be reinstalled by hand once with a new key.**
 - If the key secret is missing, the workflow skips the build with a warning instead of failing.
+- Key secrets added by Jon on 8 Dec 2026; v0.2.0 is the first online release.
 - Claude can't set repo secrets, create repos or trigger workflows through its GitHub access; Jon does those in the GitHub website. A push to `main` is what triggers a build.
