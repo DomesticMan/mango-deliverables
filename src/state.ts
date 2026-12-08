@@ -8,7 +8,7 @@ export interface BoardState {
   case: Case;
   sel: string; // slot no
   filter: "all" | "video" | "reel" | "photo" | "waiting";
-  tab: "deliverables" | "inbox";
+  tab: "deliverables" | "inbox" | "media";
   editing: boolean;
 }
 

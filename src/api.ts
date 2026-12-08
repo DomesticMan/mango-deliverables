@@ -46,6 +46,8 @@ export const api = {
   saveCase: (path: string, c: Case) => invoke<Case>("save_case", { path, case: c }),
   removeCase: (path: string) => invoke<void>("remove_case", { path }),
   openFolder: (path: string) => invoke<void>("open_folder", { path }),
+  listMedia: (path: string) => invoke<MediaFolder[]>("list_media", { path }),
+  openInExplorer: (path: string) => invoke<void>("open_in_explorer", { path }),
   readNotes: () => invoke<[string, string]>("read_notes"),
   writeNotes: (text: string) => invoke<string>("write_notes", { text }),
 };
@@ -55,3 +57,6 @@ export function joinPath(root: string, ...parts: string[]): string {
   const sep = root.includes("\\") ? "\\" : "/";
   return [root.replace(/[\\/]+$/, ""), ...parts.filter(Boolean).map((p) => p.replace(/[\\/]/g, sep))].join(sep);
 }
+
+/** One folder of media (footage, photos, audio) inside the project's Media folder. */
+export interface MediaFolder { rel: string; name: string; files: number; size: number; modified: number; kinds: string }

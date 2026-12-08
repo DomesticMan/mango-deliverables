@@ -6,7 +6,7 @@ const slot = (no: string, group: string, kind: string, title: string, status: st
   posted: { where: status === "posted" ? ["Instagram"] : [], at: 0 }, filedOn, notes: "", history: [], newerSinceSent: false, ...extra });
 const wd: any = { version: 1, code: "WD26", name: "World Drift Day 2026", library: "client", client: "Monster Energy", tag: "11 Oct · Winton skid pad",
   description: "Hero edit, a cutdown, six reels and photo sets.", due: "2026-12-12", renderFolder: "06 - Render", createdAt: now - 50 * d,
-  offload: { found: true, files: ["offload_project.json", "cards.json"], shoot: "", footage: "", cameras: "", note: "" },
+  offload: { found: true, files: ["offload_project.json", "cards.json"], shoot: "6 Dec 2026", footage: "770 GB", cameras: "FX3, A7S III, Mavic 3", note: "" },
   slots: [
     slot("01", "Main edit", "video", "Hero edit", "sent", "WD26_Hero_16x9_v2.mp4", ["pc", "nas", "gdrive"]),
     slot("02", "Main edit", "video", "Cutdown", "sent", "WD26_Cutdown_v1.mp4", ["pc", "gdrive"], { newerSinceSent: true, version: 2 }),
@@ -34,6 +34,13 @@ mockIPC((cmd, args: any) => {
   if (cmd === "save_case") return args.case;
   if (cmd === "detect_project") return info;
   if (cmd === "plugin:dialog|open") return info.path;
+  if (cmd === "list_media") return [
+    { rel: "02 - Media\\Footage\\A-cam", name: "A-cam · FX3", files: 214, size: 412e9, modified: now - 2 * d, kinds: "video" },
+    { rel: "02 - Media\\Footage\\B-cam", name: "B-cam · A7S III", files: 168, size: 276e9, modified: now - 2 * d, kinds: "video" },
+    { rel: "02 - Media\\Drone", name: "Drone · Mavic 3", files: 42, size: 61e9, modified: now - 2 * d, kinds: "video" },
+    { rel: "02 - Media\\Photos", name: "Photos", files: 386, size: 18e9, modified: now - 1 * d, kinds: "photo" },
+    { rel: "02 - Media\\Audio", name: "Audio · Zoom F3", files: 24, size: 3e9, modified: now - 2 * d, kinds: "audio" },
+  ];
   return null;
 }, { shouldMockEvents: true });
 (window as any).__empty = location.hash === "#empty";

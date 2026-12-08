@@ -41,9 +41,11 @@
 .attention { flex: 1 1 240px; max-width: 290px; margin-left: auto; }
 .attention h2 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: .08em; }
 .attention .count { min-width: 22px; height: 22px; padding: 0 5px; background: var(--accent); color: var(--ink); font-size: 13px; display: flex; align-items: center; justify-content: center; }
-.at { display: flex; gap: 10px; width: 100%; padding: 10px 0; border-top: 1px solid var(--line); font-size: 12.5px; text-align: left; }
+.at { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 12px 0; border-top: 1px solid var(--line); font-size: 12.5px; text-align: left; }
+.at b { font-size: 13.5px; margin-bottom: 2px; }
+.at .need { display: flex; align-items: center; gap: 9px; color: var(--muted); }
 .at:hover b { color: var(--accent2); }
-.at i { width: 5px; flex: none; }
+.at i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 
 .timeline { position: relative; padding: 16px 44px 28px; overflow-x: auto; }
 .tl-row { display: flex; gap: 14px; min-width: fit-content; }
@@ -72,3 +74,4 @@
 .proj.on { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
 .proj.on b { color: var(--accent2); }
 .attention { max-width: 320px; }
+.hero-code .barcode { margin-bottom: 8px; }

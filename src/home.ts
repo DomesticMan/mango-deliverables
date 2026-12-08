@@ -31,17 +31,20 @@ function twoLines(name: string): [string, string] {
   return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
 }
 
-function attention(): { path: string; title: string; text: string; color: string }[] {
-  const out: { path: string; title: string; text: string; color: string }[] = [];
+type Need = { text: string; color: string };
+/** What needs doing, grouped by project. */
+function attention(): { path: string; title: string; items: Need[] }[] {
+  const out: { path: string; title: string; items: Need[] }[] = [];
   for (const c of S.cases) {
-    const t = c.name || c.code;
-    if (!c.online) out.push({ path: c.path, title: t, text: "Project folder not found (drive unplugged?)", color: "var(--dim)" });
-    if (c.waiting) out.push({ path: c.path, title: t, text: `${c.waiting} render${c.waiting > 1 ? "s" : ""} ready to send`, color: "var(--accent)" });
-    if (c.newer) out.push({ path: c.path, title: t, text: `${c.newer} newer version${c.newer > 1 ? "s" : ""} since sent`, color: "var(--accent2)" });
-    if (c.oneCopy) out.push({ path: c.path, title: t, text: `${c.oneCopy} not backed up yet`, color: "var(--warn)" });
-    if (c.inbox) out.push({ path: c.path, title: t, text: `${c.inbox} new render${c.inbox > 1 ? "s" : ""} to sort`, color: "var(--soft)" });
+    const items: Need[] = [];
+    if (!c.online) items.push({ text: "Folder not found (drive unplugged?)", color: "var(--dim)" });
+    if (c.waiting) items.push({ text: `${c.waiting} ready to send`, color: "var(--accent)" });
+    if (c.newer) items.push({ text: `${c.newer} newer version${c.newer > 1 ? "s" : ""} since sent`, color: "var(--accent2)" });
+    if (c.oneCopy) items.push({ text: `${c.oneCopy} not backed up`, color: "var(--warn)" });
+    if (c.inbox) items.push({ text: `${c.inbox} new render${c.inbox > 1 ? "s" : ""} to sort`, color: "var(--soft)" });
+    if (items.length) out.push({ path: c.path, title: c.name || c.code, items });
   }
-  return out.slice(0, 9);
+  return out.slice(0, 6);
 }
 
 /** Every project, newest first. One click opens it. */
@@ -76,8 +79,8 @@ export function renderHome(): string {
       <aside class="attention">
         <h2 class="k">YOUR PROJECTS <span class="count">${S.cases.length}</span></h2>
         ${projectList(sel?.path)}
-        <h2 class="k" style="margin-top:26px">NEEDS YOU <span class="count">${att.length}</span></h2>
-        ${att.length ? att.map((a) => `<button class="at" data-act="open-case" data-path="${esc(a.path)}"><i style="background:${a.color}"></i><span><b>${esc(a.title)}</b><br><span class="muted">${esc(a.text)}</span></span></button>`).join("") : `<p class="muted small">Nothing waiting. Nice.</p>`}
+        <h2 class="k" style="margin-top:26px">NEEDS YOU <span class="count">${att.reduce((n, a) => n + a.items.length, 0)}</span></h2>
+        ${att.length ? att.map((a) => `<button class="at" data-act="open-case" data-path="${esc(a.path)}"><b>${esc(a.title)}</b>${a.items.map((n) => `<span class="need"><i style="background:${n.color}"></i>${esc(n.text)}</span>`).join("")}</button>`).join("") : `<p class="muted small">Nothing waiting. Nice.</p>`}
       </aside>
     </div>
   </div>`;
@@ -90,7 +93,7 @@ function heroHtml(c: Summary): string {
       <h1 class="hero-title">${esc(l1)}${l2 ? "<br>" + esc(l2) : ""}</h1>
       ${c.tag || c.client ? `<div class="tag k">${esc((c.tag || c.client).toUpperCase())}</div>` : ""}
       ${c.description ? `<p class="hero-desc">${esc(c.description)}</p>` : ""}
-      <div class="hero-code">${barcode(c.bars, 40)}<div class="mono small row-between muted"><span>${esc((c.client || { client: "CLIENT", gta: "GTA 6", personal: "PERSONAL" }[c.library] || "").toUpperCase())}</span><span>${c.out} OF ${c.total} SENT</span></div></div>
+      <div class="hero-code">${barcode(c.bars, 10)}<div class="mono small row-between muted"><span>${esc((c.client || { client: "CLIENT", gta: "GTA 6", personal: "PERSONAL" }[c.library] || "").toUpperCase())}</span><span>${c.out} OF ${c.total} SENT</span></div></div>
       <div class="row gap">
         <button class="btn-outline k" data-act="open-case" data-path="${esc(c.path)}">OPEN PROJECT</button>
       </div>
