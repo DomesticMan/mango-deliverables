@@ -3,7 +3,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { api, type Kind, type SlotRow } from "./api";
 import { openBoard } from "./board";
 import { S, render, toast } from "./state";
-import { art, esc, icon } from "./ui";
+import { appBar, art, esc, icon } from "./ui";
 
 type Row = SlotRow;
 
@@ -37,12 +37,45 @@ const TEMPLATES: Record<string, { library: "client" | "gta" | "personal"; rows: 
   BLANK: { library: "personal", rows: () => [{ group: "Deliverables", title: "Deliverable", kind: "video", pattern: "", count: 1 }] },
 };
 
+/** "+ New project": straight to the folder picker, so it's one click to get going. */
 export function startPlan() {
+  S.board = null;
   S.plan = {
     info: null, busy: false, error: "", code: "", name: "", library: "client", client: "", tag: "", due: "",
     description: "", renderFolder: "", template: "CLIENT EVENT", rows: TEMPLATES["CLIENT EVENT"].rows("CODE"),
   };
   S.screen = "plan";
+  render();
+  void pickFolder();
+}
+
+async function pickFolder() {
+  const p = S.plan;
+  if (!p) return;
+  const chosen = await open({ directory: true, multiple: false, title: "Choose the project folder" });
+  if (!chosen || Array.isArray(chosen) || S.plan !== p) return;
+  p.busy = true; p.error = ""; render();
+  try {
+    const info = await api.detectProject(chosen);
+    if (info.hasCase) {
+      // Already set up: just open it instead of asking again.
+      await api.addExisting(info.path);
+      S.cases = await api.listCases();
+      S.plan = null;
+      await openBoard(info.path);
+      toast("ALREADY A PROJECT · OPENED IT");
+      return;
+    }
+    const oldCode = p.code || "CODE";
+    p.info = info;
+    p.code = info.code || p.code;
+    p.name = info.name || info.folderName || p.name;
+    p.renderFolder = info.renderFolder;
+    if (p.code) rebuildRows(oldCode, p.code);
+  } catch (e) {
+    p.error = String(e);
+  }
+  p.busy = false;
   render();
 }
 
@@ -62,7 +95,7 @@ export function renderPlan(): string {
        <div class="folder-chips mono">${i.folders.map((f) => `<span class="${f === p.renderFolder ? "on" : ""}">${esc(f.toUpperCase())}${f === p.renderFolder ? " · WATCHING" : ""}</span>`).join("")}</div>
        ${!p.renderFolder ? `<p class="warn small">No folder with "Render" in its name. Type the folder renders go to:</p><input class="inp mono" data-pfield="renderFolder" placeholder="e.g. 06 - Render">` : `<p class="small muted">${i.renderCount} render${i.renderCount === 1 ? "" : "s"} already in ${esc(p.renderFolder)}. They'll pin to slots straight away.</p>`}
        ${i.hasCase ? `<div class="notice"><b>This folder already has a case file.</b><button class="btn k" data-act="add-existing">OPEN IT</button></div>` : ""}`
-    : `<button class="drop-zone" data-act="pick-folder">${icon.folder}<span><b class="k">CHOOSE THE PROJECT FOLDER</b><br><span class="muted small">e.g. G:\\WD26 - World Drift Day 2026</span></span></button>`;
+    : `<button class="drop-zone" data-act="pick-folder">${icon.folder}<span><b class="k">CHOOSE THE PROJECT FOLDER</b><br><span class="muted small">The folder with your edit, media and Render folders in it.</span><br><span class="muted small">e.g. G:\\WD26 - World Drift Day 2026</span></span></button>`;
 
   const lib = (["client", "gta", "personal"] as const)
     .map((l) => `<button class="seg ${p.library === l ? "on" : ""}" data-act="plan-lib" data-v="${l}">${{ client: "CLIENT", gta: "GTA 6", personal: "PERSONAL" }[l]}</button>`)
@@ -119,15 +152,15 @@ export function renderPlan(): string {
     .map((r) => { n++; return `<span class="pv"><i></i>${art(r.kind, "", 0.5, true)}<span class="mono">${String(n).padStart(2, "0")}</span></span>`; })
     .join("");
 
-  return `<div class="plan">
+  return `<div class="screen">${appBar("NEW PROJECT", false)}<div class="plan">
     <nav class="case-nav" aria-label="Steps">
-      <div class="k plan-title">OPEN<br>A CASE</div>
-      ${tab(1, "FOLDER", !!i)}${tab(2, "DETAILS", !!i)}${tab(3, "SLOTS", false)}${tab(4, "PIN IT", false)}
-      <div class="nav-foot"><button class="link mono" data-act="go-home">← CASE FILES</button></div>
+      <div class="k plan-title">NEW<br>PROJECT</div>
+      ${tab(1, "FOLDER", !!i)}${tab(2, "DETAILS", !!i)}${tab(3, "SLOTS", false)}${tab(4, "CREATE", false)}
     </nav>
     <main class="plan-main">
       <section><h2 class="h">FOLDER <span>01</span></h2>${folderBlock}${p.error ? `<p class="warn">${esc(p.error)}</p>` : ""}</section>
       ${details}${slots}
+      ${i ? `<section class="create-bottom"><button class="btn k" data-act="pin-it" ${p.busy ? "disabled" : ""}>${p.busy ? "CREATING…" : "CREATE PROJECT"}</button><span class="small muted">You can change all of this later.</span></section>` : ""}
     </main>
     <aside class="detail-wrap"><div class="clip-tab"></div><div class="detail-card">
       <div class="detail-head"><b class="k grow">Board preview</b><span class="k no-box"><span>Slots</span><b>${total()}</b></span></div>
@@ -138,10 +171,10 @@ export function renderPlan(): string {
         <div class="bl"><i></i><span>Highest version wins: _v2, _v3, -v3</span></div>
         <div class="bl"><i></i><span>Anything that matches nothing waits in the case's inbox</span></div>
       </div>
-      <button class="btn k wide" data-act="pin-it" ${!i || !p.name || p.busy ? "disabled" : ""}>${p.busy ? "PINNING…" : "PIN IT · OPEN CASE FILE"}</button>
-      ${i && !p.name ? `<p class="small muted" style="margin-top:8px">Give it a name first.</p>` : ""}
+      <button class="btn k wide" data-act="pin-it" ${!i || p.busy ? "disabled" : ""}>${p.busy ? "CREATING…" : "CREATE PROJECT"}</button>
+      ${!i ? `<p class="small muted" style="margin-top:8px">Choose the project folder first.</p>` : ""}
     </div></aside>
-  </div>`;
+  </div></div>`;
 }
 
 function rebuildRows(oldCode: string, newCode: string) {
@@ -150,25 +183,7 @@ function rebuildRows(oldCode: string, newCode: string) {
 }
 
 export const planActions: Record<string, (el: HTMLElement) => void> = {
-  "pick-folder": async () => {
-    const p = S.plan!;
-    const chosen = await open({ directory: true, multiple: false, title: "Choose the project folder" });
-    if (!chosen || Array.isArray(chosen)) return;
-    p.busy = true; p.error = ""; render();
-    try {
-      const info = await api.detectProject(chosen);
-      const oldCode = p.code || "CODE";
-      p.info = info;
-      p.code = info.code || p.code;
-      p.name = info.name || p.name;
-      p.renderFolder = info.renderFolder;
-      if (p.code) rebuildRows(oldCode, p.code);
-    } catch (e) {
-      p.error = String(e);
-    }
-    p.busy = false;
-    render();
-  },
+  "pick-folder": () => pickFolder(),
   "add-existing": async () => {
     const p = S.plan!;
     try {
@@ -192,11 +207,11 @@ export const planActions: Record<string, (el: HTMLElement) => void> = {
   "row-add": () => { S.plan!.rows.push({ group: "Deliverables", title: "New slot", kind: "video", pattern: `${S.plan!.code || "CODE"}_*`, count: 1 }); render(); },
   "pin-it": async () => {
     const p = S.plan!;
-    if (!p.info || !p.name) return;
+    if (!p.info || p.busy) return;
     p.busy = true; render();
     try {
       await api.createCase(p.info.path, {
-        code: p.code.trim(), name: p.name.trim(), library: p.library, client: p.client.trim(), tag: p.tag.trim(),
+        code: p.code.trim(), name: p.name.trim() || p.info.name || p.info.folderName, library: p.library, client: p.client.trim(), tag: p.tag.trim(),
         description: p.description.trim(), due: p.due, renderFolder: p.renderFolder.trim(),
         offload: { found: p.info.offloadFiles.length > 0, files: p.info.offloadFiles, shoot: "", footage: "", cameras: "", note: "" },
         rows: p.rows.filter((r) => r.count > 0),
@@ -204,7 +219,7 @@ export const planActions: Record<string, (el: HTMLElement) => void> = {
       S.cases = await api.listCases();
       S.plan = null;
       await openBoard(p.info.path);
-      toast("CASE OPENED");
+      toast("PROJECT CREATED");
     } catch (e) {
       p.busy = false;
       p.error = String(e);

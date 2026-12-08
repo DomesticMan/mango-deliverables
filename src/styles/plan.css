@@ -40,3 +40,4 @@
 .pv { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; color: var(--muted); }
 .pv i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--dim); }
 .pv .art.planned { border-color: var(--accent-line); background: rgba(245,165,36,.04); }
+.create-bottom { display: flex; align-items: center; gap: 16px; }

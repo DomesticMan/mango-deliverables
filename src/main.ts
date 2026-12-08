@@ -71,13 +71,7 @@ app.addEventListener("click", (ev) => {
 app.addEventListener("input", (ev) => {
   const el = ev.target as HTMLInputElement;
   if (notesInput(el)) return;
-  if (el.dataset.pfield || el.dataset.rfield) {
-    planInput(el);
-    if (el.dataset.pfield === "name") {
-      const pin = app.querySelector<HTMLButtonElement>('[data-act="pin-it"]');
-      if (pin) pin.disabled = !el.value.trim() || !S.plan?.info;
-    }
-  }
+  if (el.dataset.pfield || el.dataset.rfield) planInput(el);
 });
 
 app.addEventListener("change", (ev) => {

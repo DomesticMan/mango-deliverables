@@ -1,6 +1,6 @@
 [package]
 name = "mangodeliverables"
-version = "0.2.0"
+version = "0.2.1"
 description = "Mango Deliverables: track every deliverable from render to posted"
 authors = ["DomesticMango"]
 edition = "2024"

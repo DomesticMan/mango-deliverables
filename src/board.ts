@@ -2,7 +2,7 @@
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { api, joinPath, type Case, type Kind, type Slot } from "./api";
 import { S, render, samePath, toast } from "./state";
-import { LOCATIONS, STAMP, art, barcode, esc, fmtDate, fmtDue, fmtSize, icon, slotFacts, statusLetter } from "./ui";
+import { LOCATIONS, STAMP, appBar, art, barcode, esc, fmtDate, fmtDue, fmtSize, icon, slotFacts, statusLetter } from "./ui";
 
 const HOW = ["Drive link", "Frame.io", "WeTransfer", "USB / drive"];
 const WHERE = ["YouTube", "Instagram", "TikTok", "Facebook"];
@@ -87,7 +87,7 @@ export function renderBoard(): string {
     <div class="tabx off" title="Coming in a later step"><span class="ico">${icon.camera}</span><span class="tab-label">SHOOT LOG</span></div>
     <div class="tabx off" title="Coming in a later step"><span class="ico">${icon.drives}</span><span class="tab-label">LOCATIONS</span></div>`;
 
-  return `<div class="board">
+  return `<div class="board">${appBar("MANGO DELIVERABLES · " + (c.code || c.name).toUpperCase())}
   <header class="board-head">
     <div class="row gap-l center">
       <span class="case-code k">${esc(c.code || "CASE")}</span>
@@ -112,7 +112,6 @@ export function renderBoard(): string {
         <div class="row gap center">${icon.flag}<span class="k sent-count">SENT TO<br>${esc((c.client || "CLIENT").toUpperCase())} · ${out}</span></div>
         <button class="link mono" data-act="open-project">OPEN PROJECT FOLDER</button>
         <button class="link mono" data-act="open-render">OPEN RENDER FOLDER</button>
-        <button class="link mono" data-act="go-home">← ALL CASE FILES</button>
       </div>
     </nav>
     <main class="board-main">${b.tab === "inbox" ? inboxHtml(c) : tilesHtml(c, waiting)}</main>
@@ -227,7 +226,7 @@ function detailHtml(c: Case, s: Slot, editing: boolean): string {
 let deleteArmed = "";
 
 export const boardActions: Record<string, (el: HTMLElement) => void> = {
-  "go-home": () => { S.screen = "home"; S.board = null; render(); },
+  "go-home": () => { S.screen = "home"; S.board = null; S.plan = null; render(); },
   "board-tab": (el) => { S.board!.tab = el.dataset.v as "deliverables" | "inbox"; render(); },
   "board-filter": (el) => { S.board!.filter = el.dataset.v as never; render(); },
   "pick-slot": (el) => { S.board!.sel = el.dataset.no!; S.board!.editing = false; deleteArmed = ""; render(); },

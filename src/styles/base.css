@@ -103,3 +103,12 @@ button.tabx:hover:not(.on) { color: var(--text); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--line); border: 3px solid var(--bg); }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* Top bar on every screen but Home: way back, and a new project */
+.screen { height: 100%; display: flex; flex-direction: column; }
+.screen > .plan { flex: 1; min-height: 0; }
+.app-bar { flex: none; display: flex; align-items: center; gap: 18px; padding: 8px 16px; background: var(--well); border-bottom: 1px solid var(--edge); }
+.bar-home { padding: 7px 16px; border: 1.5px solid var(--line2); color: var(--text); font-size: 15px; font-weight: 700; letter-spacing: .08em; }
+.bar-home:hover { border-color: var(--accent); color: var(--accent2); }
+.bar-where { letter-spacing: .12em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-new { margin-left: auto; padding: 7px 16px; font-size: 14px; }

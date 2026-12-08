@@ -105,3 +105,12 @@ export function slotFacts(s: Slot, client: string): { text: string; warn?: boole
   } else out.push({ text: `Filed in ${s.filedOn.length} places` });
   return out;
 }
+
+/** The bar along the top of every screen except Home: back to all projects, or start a new one. */
+export function appBar(where: string, showNew = true): string {
+  return `<div class="app-bar">
+    <button class="bar-home k" data-act="go-home" title="Back to all your projects (Esc)"><span aria-hidden="true">←</span> ALL PROJECTS</button>
+    <span class="mono small dim bar-where">${esc(where)}</span>
+    ${showNew ? `<button class="btn bar-new k" data-act="new-case">+ NEW PROJECT</button>` : ""}
+  </div>`;
+}
