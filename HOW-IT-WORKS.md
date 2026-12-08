@@ -24,18 +24,21 @@ The app never moves, renames or deletes your media. The only things it writes ar
 ## The three screens
 
 **1. Home** (what opens first)
-- A row of your cases along the bottom, newest on the right, ending in a "+ New case" tile.
-- The selected case shows its title, a little barcode (tall bar = posted, middle = sent, short = rendered, outline = not rendered yet), and a "report sheet" with the latest render, due date and counts.
-- **Needs attention** on the right lists things to look at, like a newer render than the one you sent.
+- **+ New project** button, top right.
+- **Your projects** on the right: every project, newest first. Click one to open it.
+- The selected project shows its title, a little barcode (tall bar = posted, middle = sent, short = rendered, outline = not rendered yet), and a "report sheet" with the latest render, due date and counts. The row along the bottom picks which one is shown.
+- **Needs attention** lists things to look at, like a newer render than the one you sent.
 - Filter buttons: All / Clients / GTA 6 / Personal.
 
-**2. Open a case** (the "+ New case" tile)
-1. Pick the project folder. The app finds the folder with "Render" in its name (like `05 - Render`) and the one with "Documents" in its name.
-2. Fill in the details (client, date, location).
-3. Choose a slot template (Client event, Personal video, GTA car shoot, Blank). Use + and − to set how many of each, and edit the name pattern.
-4. Pin it. The app saves the case and matches any renders already in the folder.
+**Getting back to Home:** every other screen has an **← All projects** button at the top left (or press Esc). There's a **+ New project** button at the top right too.
 
-**3. Case file** (click a case)
+**2. New project** (the "+ New project" button)
+1. The folder picker opens straight away. Pick the project folder. The app finds the folder with "Render" in its name (like `05 - Render`) and the one with "Documents" in its name. If that folder is already a project, it just opens it.
+2. The name and code are filled in from the folder name. Change them if you like, and add the client, date and so on (all optional).
+3. Choose a slot template (Client event, YouTube video, GTA car shoot, Blank). Use + and − to set how many of each, and edit the name pattern.
+4. Click **Create project**. The app saves it and matches any renders already in the folder. You can change everything later.
+
+**3. Project** (click a project)
 - Tiles for every slot, grouped (Videos, Reels 9x16, Photos…). Dashed tile = nothing rendered yet.
 - Click a tile to see its detail card: file name, version, Stamp Sent / Stamp Posted / Undo, where copies live, how it was sent, link, notes.
 - **Inbox** tab: renders that didn't match any slot. Pin them to a slot, or make a new slot from them.

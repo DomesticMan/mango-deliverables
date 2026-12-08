@@ -45,6 +45,21 @@ function attention(): { path: string; title: string; text: string; color: string
   return out.slice(0, 9);
 }
 
+/** Every project, newest first. One click opens it. */
+function projectList(): string {
+  if (!S.cases.length) return `<p class="muted small">None yet. Click + New project.</p>`;
+  return `<div class="proj-list">${[...S.cases]
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .map((c) => {
+      const [stamp, col] = stampFor(c);
+      return `<button class="proj" data-act="open-case" data-path="${esc(c.path)}" title="${esc(c.path)}">
+        <span class="proj-code k" style="background:linear-gradient(165deg,${tint(c.code || c.name)})">${esc(c.code || c.name.slice(0, 4).toUpperCase())}</span>
+        <span class="grow"><b>${esc(c.name || c.code)}</b><br><span class="mono small" style="color:${col}">${esc(stamp)}</span></span>
+        <span class="proj-go" aria-hidden="true">→</span></button>`;
+    })
+    .join("")}</div>`;
+}
+
 export function renderHome(): string {
   const list = visibleCases();
   const sel = list.find((c) => c.path === S.homeSel) ?? list[list.length - 1];
@@ -72,17 +87,18 @@ export function renderHome(): string {
       <span class="mono dim">MANGO DELIVERABLES</span>
       <nav class="segs" aria-label="Filter">${filters}</nav>
       <button class="ghost" data-act="refresh">${S.refreshing ? "SCANNING…" : "RESCAN"}</button>
+      <button class="btn k home-new" data-act="new-case">+ NEW PROJECT</button>
     </div>
     <div class="home-main">${hero}
       <aside class="attention">
-        <h2 class="k">NEEDS ATTENTION <span class="count">${att.length}</span></h2>
+        <h2 class="k">YOUR PROJECTS <span class="count">${S.cases.length}</span></h2>
+        ${projectList()}
+        <h2 class="k" style="margin-top:26px">NEEDS ATTENTION <span class="count">${att.length}</span></h2>
         ${att.length ? att.map((a) => `<button class="at" data-act="open-case" data-path="${esc(a.path)}"><i style="background:${a.color}"></i><span><b>${esc(a.title)}</b><br><span class="muted">${esc(a.text)}</span></span></button>`).join("") : `<p class="muted small">Nothing waiting. Nice.</p>`}
-        <h2 class="k" style="margin-top:26px">NEW IN OFFLOAD</h2>
-        <p class="muted small">Coming in a later step: projects Offload has written to but that have no case file yet will show here.</p>
       </aside>
     </div>
     <div class="timeline"><div class="tl-row">${strip}
-      <button class="tl new" data-act="new-case"><span class="tl-thumb">+</span><span class="tl-line"></span><span class="tl-date k">NEW CASE</span></button>
+      <button class="tl new" data-act="new-case"><span class="tl-thumb">+</span><span class="tl-line"></span><span class="tl-date k">NEW PROJECT</span></button>
     </div></div>
   </div>`;
 }
@@ -97,7 +113,7 @@ function heroHtml(c: Summary, idx: number): string {
       ${c.description ? `<p class="hero-desc">${esc(c.description)}</p>` : ""}
       <div class="hero-code">${barcode(c.bars, 40)}<div class="mono small row-between muted"><span>${esc((c.client || { client: "CLIENT", gta: "GTA 6", personal: "PERSONAL" }[c.library] || "").toUpperCase())}</span><span>${c.out} OF ${c.total} OUT</span></div></div>
       <div class="row gap">
-        <button class="btn-outline k" data-act="open-case" data-path="${esc(c.path)}">OPEN CASE FILE</button>
+        <button class="btn-outline k" data-act="open-case" data-path="${esc(c.path)}">OPEN PROJECT</button>
       </div>
     </div>
     <div class="sheet-wrap"><div class="sheet">
@@ -124,9 +140,9 @@ function heroHtml(c: Summary, idx: number): string {
 function emptyHero(): string {
   return `<div class="hero">
       <div class="ghost-no" aria-hidden="true">00</div>
-      <h1 class="hero-title">NO CASES<br>YET</h1>
-      <p class="hero-desc">Open a case for a project folder. The app finds its Render folder, you list what you owe, and renders pin themselves to their slots as they land.</p>
-      <div class="row gap"><button class="btn k" data-act="new-case">OPEN YOUR FIRST CASE</button></div>
+      <h1 class="hero-title">NO PROJECTS<br>YET</h1>
+      <p class="hero-desc">Pick a project folder. The app finds its Render folder, you list what you owe, and renders pin themselves to their slots as they land.</p>
+      <div class="row gap"><button class="btn k" data-act="new-case">+ NEW PROJECT</button></div>
     </div><div class="sheet-wrap"></div>`;
 }
 
